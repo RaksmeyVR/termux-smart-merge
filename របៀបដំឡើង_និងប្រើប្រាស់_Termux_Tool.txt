@@ -1,0 +1,91 @@
+# 📖 សៀវភៅណែនាំរហ័ស៖ របៀបដំឡើង និងប្រើប្រាស់ Termux Smart Merge Tool លើទូរស័ព្ទដៃ
+(ឯកសារណែនាំសង្ខេបច្បាស់ៗ - មិនបាច់ Copy កូដវែងៗឡើយ)
+
+---
+
+## ⚡ ផ្នែកទី ១៖ ជំហានដំឡើងលឿនបំផុត (Fast Setup ត្រឹមតែ ៣ ជំហាន)
+
+### ជំហានទី ១៖ ដំឡើងកម្មវិធី Termux ពី Google Play Store និងកំណត់ថ្ម
+1. **ទាញយកកម្មវិធី Termux ពី Google Play Store (Version ចុងក្រោយផ្លូវការ)៖**
+   * បើក **Google Play Store** លើទូរស័ព្ទ រួចស្វែងរកពាក្យ **`Termux`** (ឬចូល Link៖ https://play.google.com/store/apps/details?id=com.termux) ហើយចុច **Install**។
+   * *(ចំណាំ៖ ប្រសិនបើទូរស័ព្ទអ្នកធ្លាប់ដំឡើង Termux ពី F-Droid ឬ APK ខាងក្រៅពីមុនមក សូម Uninstall កម្មវិធីចាស់ចោលជាមុនសិន មុននឹងដំឡើងពី Play Store ព្រោះ Key ហត្ថលេខាខុសគ្នា មិនអាច Update ជាន់គ្នាបានទេ)*។
+2. **បិទការសន្សំថ្ម (កុំឱ្យទូរស័ព្ទបិទ Termux កណ្ដាលទីពេល Merge វីដេអូ)៖**
+   * ចូលទៅកាន់ **Settings (ការកំណត់)** នៃទូរស័ព្ទ -> **Apps (កម្មវិធី)** -> ស្វែងរក **Termux**
+   * ចុចលើ **Battery (ថ្ម)** -> ជ្រើសយក **Unrestricted (គ្មានដែនកំណត់)**។
+
+---
+
+### ជំហានទី ២៖ ដំឡើងប្រព័ន្ធ បើកសិទ្ធិ Storage និងទាញយកកូដចូលទូរស័ព្ទ
+សូមបើកកម្មវិធី **Termux** ឡើង រួច Copy បញ្ជាខាងក្រោមនេះដាក់ចូលម្ដងមួយបន្ទាត់ៗ (ចុច Enter មួយបន្ទាត់ម្ដង)៖
+
+1. **ធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ Termux៖**
+   ```bash
+   pkg update && pkg upgrade -y
+   ```
+   *(បើវាលោតសួរ `[default=N]` ឬ `[Y/n]` សូមគ្រាន់តែចុច **Enter** រហូតដល់ចប់)*
+
+2. **ដំឡើង Python, FFmpeg និង Curl៖**
+   ```bash
+   pkg install python ffmpeg curl -y
+   ```
+
+3. **ភ្ជាប់សិទ្ធិ Storage (សំខាន់បំផុត)៖**
+   ```bash
+   termux-setup-storage
+   ```
+   * ពេលមានផ្ទាំងលោតសួរសិទ្ធិ (Photos and videos / Music and audio / Files) សូមចុច **Allow** ទាំងអស់។
+   * *(ចំណាំសម្រាប់ Termux លើ Play Store លើ Android 13/14/15+៖ Play Store អាចនឹងមិនមានពាក្យ `"Allow management of all files"` ដូច APK ខាងក្រៅទេ គឺវាប្រើសិទ្ធិ Media (Photos and videos / Music and audio) ជំនួសវិញ។ បើនៅតែលោត `Permission denied` សូមចូល **Settings -> Apps -> Termux -> Permissions** ហើយបើកសិទ្ធិ **Photos and videos**, **Music and audio** និង **Files/Storage** ឱ្យអស់ ឬបើទូរស័ព្ទមាន **Special app access -> All files access** សូមបើកសម្រាប់ Termux ផង)*។
+
+4. **ទាញយកកូដកម្មវិធី `merge.py` ចូលក្នុង Termux ស្វ័យប្រវត្តិ (មិនបាច់ Copy កូដវែង)៖**
+   ```bash
+   curl -sL https://dpaste.org/QsDCX/raw -o ~/merge.py
+   ```
+   *(ការរក្សាទុកក្នុង `~/merge.py` ជួយឱ្យដំណើរការបានរលូន ១០០% លើ Termux Play Store ដោយមិនជាប់បញ្ហាសិទ្ធិ Android Scoped Storage)*
+
+---
+
+### ជំហានទី ៣៖ បង្កើត Shortcut វាយតែពាក្យ `merge` (មិនបាច់វាយវែង)
+សូម Copy បញ្ជាខាងក្រោមនេះដាក់ចូល Termux **តែម្ដងគត់** រួចចុច Enter៖
+```bash
+echo "alias merge='python ~/merge.py'" >> ~/.bashrc && source ~/.bashrc
+```
+
+---
+
+## 🎬 ផ្នែកទី ២៖ របៀបប្រើប្រាស់ប្រចាំថ្ងៃ (How to Use)
+
+រាល់ពេលដែលអ្នកចង់កាត់ត ផ្គុំ ឬបំលែងវីដេអូ៖
+1. បើកកម្មវិធី **Termux** ឡើង។
+2. វាយពាក្យខ្លី៖
+   ```bash
+   merge
+   ```
+   រួចចុច **Enter**។
+3. វានឹងបង្ហាញ Folder ទាំងអស់ក្នុង Download ឱ្យអ្នករើសលេខ (ឧទាហរណ៍ វាយលេខ `1` ឬឈ្មោះ Folder)។
+4. ជ្រើសរើសមុខងារដែលអ្នកចង់ប្រើ៖
+
+| លេខ | មុខងារ | ការពន្យល់ |
+| :---: | :--- | :--- |
+| **[1]** | **Merge ALL into ONE video** | ផ្គុំវីដេអូទាំងអស់ក្នុង Folder ចូលគ្នាជា File តែមួយ (Fix Timestamps មិនគាំង) |
+| **[2]** | **Split into multiple PARTS** | ផ្គុំវីដេអូជាច្រើនភាគ រួចបំបែកជា Part ខ្លីៗ (កំណត់ចំនួនភាគក្នុងមួយ Part) |
+| **[3]** | **Cut a single VIDEO** | កាត់វីដេអូវែង ទៅជាកង់ខ្លីៗ (Randomized cut អាចកំណត់នាទីបាន) |
+| **[4]** | **Cut a single MP3** | កាត់សំឡេង MP3 វែង ទៅជាកង់ខ្លីៗ (កំណត់នាទីជាក់លាក់ និងមិនគាំងក្នុង CapCut) |
+| **[5]** | **Add/Replace Audio (AI Dubbing)** | បញ្ចូលសំឡេង AI (MP3) ទៅក្នុងវីដេអូ (**ជំនួស ១០០% ឬ លុបសំឡេងតួទុក Background Sound**) |
+| **[6]** | **Convert Video(s) to MP3** | បំលែងវីដេអូទៅជា MP3 (**មានជម្រើស៖ មួយ File, ទាំងអស់ក្នុង Folder, ឬធ្វើម្ដងមួយ Folder គ្រប់ Subfolders**) |
+| **[7]** | **Compress Video(s)** | បន្ថយទំហំ File វីដេអូឱ្យនៅតូចជាងមុន (CRF 28 គុណភាពនៅច្បាស់ល្អ) |
+| **[8]** | **Change Target Folder** | ប្ដូរទៅធ្វើការលើ Folder ផ្សេងទៀតដោយមិនបាច់បិទកម្មវិធី |
+| **[0]** | **Exit** | ចាកចេញពីកម្មវិធី |
+
+---
+
+## 💡 ផ្នែកទី ៣៖ ការដោះស្រាយបញ្ហាទូទៅ (Troubleshooting)
+
+1. **បញ្ហា៖ វាយ `pkg update` ទៅដើរយឺត ឬលោត Error Repositories**
+   * *ដំណោះស្រាយ៖* វាយបញ្ជា `termux-change-repo` រួចចុច Enter -> ចុច OK -> ជ្រើសរើសយក Mirror ផ្សេងដូចជា BFSU ឬ Tsinghua។
+2. **បញ្ហា៖ លោត `Permission denied` ពេលអាន Folder វីដេអូ/សំឡេង**
+   * *ដំណោះស្រាយ៖* ចូល **Settings -> Apps -> Termux -> Permissions** -> បើកសិទ្ធិ **Photos and videos**, **Music and audio** និង **Files/Storage** (ប្រសិនបើបើកហើយនៅតែ Error សូមបិទ Don't allow រួចបើក Allow ឡើងវិញ ហើយបើទូរស័ព្ទមាន **Special app access -> All files access** សូមបើកសម្រាប់ Termux ផង)។ បន្ទាប់មកបិទបើក Termux ឡើងវិញ រួចវាយ `termux-setup-storage` (បើលោត Error `termux-am` សូមវាយ `pkg install termux-am -y` មុន)។
+3. **បញ្ហា៖ ចង់ Update កូដកម្មវិធីទៅថ្ងៃមុខ**
+   * *ដំណោះស្រាយ៖* គ្រាន់តែបើក Termux ហើយវាយបញ្ជានេះម្ដងទៀតជាការស្រេច៖
+     ```bash
+     curl -sL https://dpaste.org/QsDCX/raw -o ~/merge.py
+     ```
