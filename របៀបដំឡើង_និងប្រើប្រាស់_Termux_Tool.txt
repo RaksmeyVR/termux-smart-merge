@@ -38,7 +38,7 @@
 
 4. **ទាញយកកូដកម្មវិធី `merge.py` ចូលក្នុង Termux ស្វ័យប្រវត្តិ (មិនបាច់ Copy កូដវែង)៖**
    ```bash
-   curl -sL https://dpaste.org/QsDCX/raw -o ~/merge.py
+   curl -sL https://raw.githubusercontent.com/RaksmeyVR/termux-smart-merge/refs/heads/main/merge.py -o ~/merge.py
    ```
    *(ការរក្សាទុកក្នុង `~/merge.py` ជួយឱ្យដំណើរការបានរលូន ១០០% លើ Termux Play Store ដោយមិនជាប់បញ្ហាសិទ្ធិ Android Scoped Storage)*
 
@@ -87,5 +87,5 @@ echo "alias merge='python ~/merge.py'" >> ~/.bashrc && source ~/.bashrc
 3. **បញ្ហា៖ ចង់ Update កូដកម្មវិធីទៅថ្ងៃមុខ**
    * *ដំណោះស្រាយ៖* គ្រាន់តែបើក Termux ហើយវាយបញ្ជានេះម្ដងទៀតជាការស្រេច៖
      ```bash
-     curl -sL https://dpaste.org/QsDCX/raw -o ~/merge.py
+     curl -sL https://raw.githubusercontent.com/RaksmeyVR/termux-smart-merge/refs/heads/main/merge.py -o ~/merge.py
      ```

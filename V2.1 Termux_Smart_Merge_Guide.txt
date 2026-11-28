@@ -62,7 +62,7 @@
 ### 👉 វិធីទី ១ (ងាយស្រួល និងត្រឹមត្រូវបំផុតសម្រាប់ Play Store - វាយតែ ១ បន្ទាត់ក្នុង Termux)៖
 គ្រាន់តែបើកកម្មវិធី **Termux** រួច Copy បញ្ជាខ្លី ១ ជួរខាងក្រោមនេះ Paste ចូល រួចចុច Enter៖
 ```bash
-curl -sL https://dpaste.org/QsDCX/raw -o ~/merge.py
+curl -sL https://raw.githubusercontent.com/RaksmeyVR/termux-smart-merge/refs/heads/main/merge.py -o ~/merge.py
 ```
 *(វានឹងទាញយកកូដទាំងអស់ទៅបង្កើតជា File `~/merge.py` ក្នុង Termux ដោយស្វ័យប្រវត្តិ មិនបាច់ដំឡើង QuickEdit និងមិនជាប់បញ្ហាសិទ្ធិ Scoped Storage របស់ Android 11+ ឡើយ!)*
 
